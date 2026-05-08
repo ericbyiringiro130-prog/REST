@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Our Service GIFT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #8B2635;
+            color: #2c2a29;
+            line-height: 1.5;
+        }
+
+        /* custom scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1e4d8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c26a3a;
+            border-radius: 10px;
+        }
+
+        /* navigation / header */
+        .services-header {
+            background: linear-gradient(105deg, #fff6ed 0%, #fff0e2 100%);
+            padding: 2rem 2rem 1rem;
+            border-bottom: 1px solid #ffe0cc;
+        }
+        .nav-bar {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            font-size: 2.2rem;
+        }
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #bc5f30, #e07a3e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #4f3e30;
+            transition: color 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #e0672c;
+            border-bottom: 2px solid #e0672c;
+            padding-bottom: 4px;
+        }
+        .hero-service {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .hero-service h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #341f12;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        .hero-service p {
+            font-size: 1.2rem;
+            color: #6b4f38;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+        .tagline {
+            display: inline-block;
+            background: #ffefe3;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #bc5f30;
+            margin-bottom: 1.2rem;
+        }
+
+        /* main services grid */
+        .services-container {
+            max-width: 1300px;
+            margin: 2rem auto 4rem;
+            padding: 0 2rem;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #2d241c;
+        }
+        .section-sub {
+            text-align: center;
+            color: #826653;
+            margin-bottom: 3rem;
+            font-size: 1.05rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.2rem;
+            margin-bottom: 4rem;
+        }
+        .service-card {
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+            transition: all 0.35s ease;
+            border: 1px solid rgba(234, 182, 138, 0.2);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 22px 36px rgba(0, 0, 0, 0.12);
+        }
+        .card-img {
+            height: 220px;
+            background: #f2e4d8;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background: linear-gradient(125deg, #fff1e6, #ffe3d4);
+        }
+        .card-img span {
+            font-size: 4rem;
+            filter: drop-shadow(2px 6px 12px rgba(0,0,0,0.1));
+        }
+        .card-content {
+            padding: 1.8rem 1.6rem 2rem;
+        }
+        .card-content h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #c45f2c;
+        }
+        .card-content p {
+            color: #5d4a38;
+            margin-bottom: 1.2rem;
+            line-height: 1.45;
+        }
+        .feature-list {
+            list-style: none;
+            margin: 1rem 0 1.4rem;
+        }
+        .feature-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #4e3a2a;
+        }
+        .feature-list li::before {
+            content: "✓";
+            color: #e0672c;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .btn-service {
+            display: inline-block;
+            background: #f3e1d4;
+            color: #c25b2a;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            margin-top: 0.3rem;
+            font-size: 0.85rem;
+        }
+        .btn-service:hover {
+            background: #e0672c;
+            color: white;
+        }
+
+        /* special banners: catering & private events */
+        .highlight-banner {
+            background: linear-gradient(115deg, #2d241e 0%, #3f2c1f 100%);
+            border-radius: 2rem;
+            margin: 3rem 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            overflow: hidden;
+            color: white;
+        }
+        .banner-text {
+            flex: 2;
+            padding: 2.8rem 2.5rem;
+        }
+        .banner-text h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .banner-text p {
+            opacity: 0.85;
+            margin-bottom: 1.5rem;
+            max-width: 90%;
+        }
+        .btn-light {
+            background: #e6b48b;
+            color: #2a1d12;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            display: inline-block;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn-light:hover {
+            background: #ffc89c;
+        }
+        .banner-icon {
+            flex: 1;
+            background: #513826;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            min-height: 220px;
+        }
+
+        /* values / features section */
+        .values-section {
+            background: #fff7f0;
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+        .values-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+        .value-item {
+            flex: 1;
+            min-width: 180px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 2rem;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.03);
+        }
+        .value-icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.8rem;
+        }
+        .value-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #bc5f30;
+        }
+
+        /* cta section */
+        .contact-cta {
+            background: #f2e4d8;
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            margin: 2rem 0 3rem;
+        }
+        .contact-cta h3 {
+            font-size: 1.7rem;
+            margin-bottom: 0.8rem;
+        }
+        .contact-btn {
+            background: #c25b2a;
+            border: none;
+            padding: 0.8rem 2rem;
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 1rem;
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .contact-btn:hover {
+            background: #a1471f;
+            transform: scale(1.02);
+        }
+
+        footer {
+            background: #1f1915;
+            color: #cfbcab;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 1.5rem 1.5rem 0 0;
+            margin-top: 2rem;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        @media (max-width: 780px) {
+            .nav-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-service h1 {
+                font-size: 2.2rem;
+            }
+            .services-container {
+                padding: 0 1rem;
+            }
+            .banner-text {
+                padding: 1.8rem;
+            }
+            .banner-text h2 {
+                font-size: 1.5rem;
+            }
+            .highlight-banner {
+                flex-direction: column;
+            }
+            .values-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .value-item {
+                width: 100%;
+                max-width: 280px;
+            }
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Marquee Announcement -->
+    <div class="marquee-container">
+        <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop()" onmouseout="this.start()">
+        <style>
+            color:white;
+            background color:white;
+        </style>    🎉 WELCOME TO GIFT RESTAURANT MANAGEMENT SYSTEM! 🎉 gicumbi,byumba 🍕🍔🥗</marquee></style>
+        </marquee>
+    </div>
+
+<header class="services-header">
+    <div class="nav-bar">
+        <div class="logo-area">
+            <span class="logo-icon"></span>
+           <mrquee> <span class="logo-text">GIFT RESTAURANT MANAGEMENT SYSTEM</span></mrquee>
+        </div>
+    </div>
+    <div class="hero-service">
+        <div class="tagline">✨ Beyond the plate — complete culinary experiences</div>
+        <h1>Our Services</h1>
+        <p>From intimate dinners to grand celebrations, we bring warmth, flavor, and excellence to every occasion.</p>
+    </div>
+</header>
+
+<main>
+    <div class="services-container">
+        <!-- core services grid -->
+        <h2 class="section-title">What we offer</h2>
+        <p class="section-sub">Authentic taste, tailored for you & your guests</p>
+        
+        <div class="services-grid">
+            <!-- dine-in experience -->
+            <div class="service-card">
+                <div class="card-img"><span>🍽️</span></div>
+                <div class="card-content">
+                    <h3>Dine-In Experience</h3>
+                    <p>Relax in our warm, modern afro-bistro ambiance. Savor signature dishes prepared by our master chefs.</p>
+                    <ul class="feature-list">
+                        <li>Cozy indoor & terrace seating</li>
+                        <li>Live music on weekends</li>
+                        <li>Seasonal tasting menus</li>
+                    </ul>
+                    <a href="#" class="btn-service">Reserve table →</a>
+                </div>
+            </div>
+            <!-- takeaway & delivery -->
+            <div class="service-card">
+                <div class="card-img"><span>🚚</span></div>
+                <div class="card-content">
+                    <h3>Takeaway & Delivery</h3>
+                    <p>Enjoy our fresh, hot meals at home or office. Quick, safe packaging and contactless delivery.</p>
+                    <ul class="feature-list">
+                        <li>Free delivery within 5km</li>
+                        <li>Eco-friendly containers</li>
+                        <li>Track order in real-time</li>
+                    </ul>
+                    <a href="#" class="btn-service">Order now →</a>
+                </div>
+            </div>
+            <!-- catering & events -->
+            <div class="service-card">
+                <div class="card-img"><span>🎉</span></div>
+                <div class="card-content">
+                    <h3>Catering Services</h3>
+                    <p>From weddings to corporate luncheons – we craft memorable buffets and plated dinners.</p>
+                    <ul class="feature-list">
+                        <li>Customizable menus</li>
+                        <li>Professional serving staff</li>
+                        <li>International + local cuisine</li>
+                    </ul>
+                    <a href="#" class="btn-service">Plan event →</a>
+                </div>
+            </div>
+            <!-- private chef & home dinners -->
+            <div class="service-card">
+                <div class="card-img"><span></span></div>
+                <div class="card-content">
+                    <h3>Private Chef</h3>
+                    <p>Exclusive in-home dining experience. Our chefs prepare a bespoke meal in your kitchen.</p>
+                    <ul class="feature-list">
+                        <li>5-30 guests capacity</li>
+                        <li>Wine pairing available</li>
+                        <li>Dietary accommodations</li>
+                    </ul>
+                    <a href="#" class="btn-service">Book chef →</a>
+                </div>
+            </div>
+            <!-- mixology & bar service -->
+            <div class="service-card">
+                <div class="card-img"><span>🍸</span></div>
+                <div class="card-content">
+                    <h3>Mixology Bar</h3>
+                    <p>Craft cocktails, signature mocktails, and premium spirits for your party or corporate event.</p>
+                    <ul class="feature-list">
+                        <li>Mobile cocktail bar</li>
+                        <li>Flair bartending shows</li>
+                        <li>Non-alcoholic options</li>
+                    </ul>
+                    <a href="#" class="btn-service">Request bar →</a>
+                </div>
+            </div>
+            <!-- bakery & patisserie -->
+            <div class="service-card">
+                <div class="card-img"><span>🎂</span></div>
+                <div class="card-content">
+                    <h3>Custom Bakery</h3>
+                    <p>Artisan breads, celebration cakes, and dessert tables for birthdays, weddings & anniversaries.</p>
+                    <ul class="feature-list">
+                        <li>Vegan & gluten-free options</li>
+                        <li>3D sculpted cakes</li>
+                        <li>Mini dessert shooters</li>
+                    </ul>
+                    <a href="#" class="btn-service">Order cake →</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- highlight: corporate catering + private dining specials -->
+        <!--<div class="highlight-banner">
+            <div class="banner-text">
+                <h2>🍾 Corporate & Private Events</h2>
+                <p>Elevate your business lunches, gala dinners, or anniversary parties. Our dedicated event team handles menu design, decor, and seamless service — so you can enjoy every moment.</p>
+                <a href="#" class="btn-light">Request a quote →</a>
+            </div>
+            <div class="banner-icon">
+                <span></span>
+            </div>
+        </div>-->
+        
+        
+        <!-- service area & additional offerings -->
+        <div class="contact-cta">
+            <h3>📞 Let’s bring your event to life</h3>
+            <p>Schedule a consultation or request a brochure for our full service catalog.</p>
+            <a href="#" class="contact-btn">Contact our service team</a>
+            <p style="margin-top: 1rem; font-size: 0.85rem;">📍 Serving Kigali & surrounding areas | On-site or off-site catering available</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <span>GIFT © 2026 — Culinary excellence since 2026</span>
+        <span>📧 gift@gmail.com | 📞 +250 793594707</span>
+        <span>✨ Follow us: IG / Gift130</span>
+    </div>
+</footer>
+
+<!-- subtle script to improve active nav simulation (optional) -->
+<script>
+    // optional: highlight nav link on click (just demo improvement)
+    const navLinks = document.querySelectorAll('.nav-links a');
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            navLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+    // just for user experience, prevent actual empty links from breaking smoothness
+    const allBtns = document.querySelectorAll('.btn-service, .btn-light, .contact-btn');
+    allBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            if(btn.getAttribute('href') === '#') {
+                e.preventDefault();
+                alert('✨ Connect with our service experts: +250 788 123 456 or visit us!');
+            }
+        });
+    });
+</script>
+</body>
+</html>

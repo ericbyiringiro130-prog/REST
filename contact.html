@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Tasty Bites Gicumbi/Byumba</title>
+    <style>
+        /* Simple styles - easy to understand */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #8B2635;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* two columns side by side */
+        .row {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        /* contact info box */
+        .info-box {
+            background: #8B2635;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            color: white;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-icon {
+            font-size: 22px;
+            min-width: 35px;
+            color: white;
+        }
+
+        .info-text {
+            color: white;
+        }
+
+        .info-text a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .info-text a:hover {
+            color: #ffcc00;
+            text-decoration: underline;
+        }
+
+        /* hours section */
+        .hours {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .hours h4 {
+            margin: 0 0 10px 0;
+            color: #8B2635;
+        }
+
+        .hours p {
+            margin: 5px 0;
+            color: #333;
+        }
+
+        /* social links */
+        .social {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .social a {
+            background: #8B2635;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .social a:hover {
+            background: #6b1c2a;
+        }
+
+        /* form styles */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .required {
+            color: red;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #8B2635;
+        }
+
+        button {
+            background: #8B2635;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #6b1c2a;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* map */
+        .map {
+            margin-top: 30px;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 350px;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        /* message box */
+        .message-box {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+            text-align: center;
+        }
+
+        .message-box.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message-box.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #888;
+            font-size: 12px;
+        }
+
+        /* responsive */
+        @media (max-width: 700px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+            .row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📞 Contact Us - Gicumbi/Byumba</h1>
+    <p class="subtitle">We'd love to hear from you! Send us a message or visit us in Byumba town.</p>
+
+    <div class="row">
+        <!-- Left Column: Contact Information -->
+        <div class="col">
+            <div class="info-box">
+                <h3>📍 Our Location</h3>
+                <div class="info-item">
+                    <span class="info-icon">🏠</span>
+                    <div class="info-text">GICUMBI, BYUMBA CENTRAL<br>Northern Province, Rwanda</div>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-icon">📞</span>
+                    <div class="info-text">
+                        <a href="tel:+250787788511">+250 787 788 511</a><br>
+                        <a href="tel:+250793594707">+250 793 594 707</a> (Events)
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-icon">✉️</span>
+                    <div class="info-text">
+                        <a href="mailto:ericbyiringiro130@gmail.com">ericbyiringiro130@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hours">
+                <h4> Opening Hours</h4>
+                <p><strong>Monday - Thursday:</strong> 11:00 AM – 10:00 PM</p>
+                <p><strong>Friday - Saturday:</strong> 11:00 AM – 11:30 PM</p>
+                <p><strong>Sunday:</strong> 12:00 PM – 9:00 PM</p>
+            </div>
+
+            <div class="social">
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">TikTok</a>
+            </div>
+            <p style="font-size: 12px; margin-top: 15px; color: #555;">✨ Free parking | Wheelchair accessible ✨</p>
+        </div>
+
+        <!-- Right Column: Contact Form -->
+        <div class="col">
+            <div class="info-box">
+                <h3>✉️ Send us a Message</h3>
+                <p style="color: #ffeedd; margin-bottom: 20px;">We'll get back to you within 24 hours.</p>
+                
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input type="text" id="name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Optional">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Inquiry Type</label>
+                        <select id="service">
+                            <option value="general">General Question</option>
+                            <option value="reservation">Table Reservation</option>
+                            <option value="catering">Catering / Event</option>
+                            <option value="feedback">Feedback</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Your Message <span class="required">*</span></label>
+                        <textarea id="message" rows="4" placeholder="Tell us what you need..."></textarea>
+                    </div>
+                    
+                    <button type="submit">Send Message →</button>
+                    <div class="note">By submitting, you agree to our privacy policy.</div>
+                </form>
+                
+                <div id="formMessage" class="message-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Map for Gicumbi / Byumba -->
+    <div class="map">
+        <h3 style="color: #8B2635; margin-bottom: 10px;">📍 Find Us in Byumba Town</h3>
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15945.834252846855!2d30.0625376!3d-1.57663345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca0b6d6c9f541%3A0x3e8b9f3c2e1a7b5d!2sByumba%2C%20Gicumbi%2C%20Rwanda!5e0!3m2!1sen!2srw!4v1700000000000!5m2!1sen!2srw" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+        <p style="text-align: center; margin-top: 8px; font-size: 12px; color: #666;">📍 Tasty Bites Restaurant – Byumba Central, Gicumbi District (Near the main market)</p>
+    </div>
+
+    <!-- Simple FAQ Section -->
+    <div style="margin-top: 30px; background: #f9f9f9; padding: 20px; border-radius: 10px;">
+        <h3 style="color: #8B2635; text-align: center;">❔ Frequently Asked Questions</h3>
+        
+        <div style="margin-top: 15px;">
+            <div class="faq-item" style="border-bottom: 1px solid #ddd; padding: 10px 0;">
+                <div class="faq-question" style="font-weight: bold; cursor: pointer; display: flex; justify-content: space-between;">
+                    Do I need a reservation? <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer" style="display: none; padding-top: 8px; color: #666;">
+                    Reservations are recommended for Friday and Saturday evenings, but walk-ins are welcome!
+                </div>
+            </div>
+            
+            <div class="faq-item" style="border-bottom: 1px solid #ddd; padding: 10px 0;">
+                <div class="faq-question" style="font-weight: bold; cursor: pointer; display: flex; justify-content: space-between;">
+                    Do you have vegetarian options? <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer" style="display: none; padding-top: 8px; color: #666;">
+                    Yes! We have many vegetarian, vegan, and gluten-free dishes available.
+                </div>
+            </div>
+            
+            <div class="faq-item" style="border-bottom: 1px solid #ddd; padding: 10px 0;">
+                <div class="faq-question" style="font-weight: bold; cursor: pointer; display: flex; justify-content: space-between;">
+                    Can I book for a private event? <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer" style="display: none; padding-top: 8px; color: #666;">
+                    Absolutely! Contact our events team for private dining and celebrations.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>🍴 Tasty Bites Restaurant - Gicumbi/Byumba © 2025 | Good Food, Good Mood</p>
+    </div>
+</div>
+
+<script>
+    // Simple form validation and submission (for students to understand)
+    const form = document.getElementById('contactForm');
+    const messageBox = document.getElementById('formMessage');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();  // stop page from refreshing
+        
+        // Get values from form
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        
+        // Check if required fields are filled
+        if (name === "" || email === "" || message === "") {
+            messageBox.className = "message-box error";
+            messageBox.style.display = "block";
+            messageBox.innerHTML = "⚠️ Please fill all required fields (Name, Email, Message).";
+            return;
+        }
+        
+        // Check if email has @ and . 
+        if (!email.includes("@") || !email.includes(".")) {
+            messageBox.className = "message-box error";
+            messageBox.style.display = "block";
+            messageBox.innerHTML = "📧 Please enter a valid email address (example@domain.com).";
+            return;
+        }
+        
+        // If everything is okay, show success message
+        messageBox.className = "message-box success";
+        messageBox.style.display = "block";
+        messageBox.innerHTML = "✅ Thank you " + name + "! Your message has been sent to our Gicumbi/Byumba team. We'll reply within 24 hours.";
+        
+        // Clear the form
+        form.reset();
+        
+        // Hide the message after 4 seconds
+        setTimeout(function() {
+            messageBox.style.display = "none";
+        }, 4000);
+    });
+    
+    // FAQ Accordion - Simple toggle for each question
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(function(item) {
+        const question = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        const icon = question.querySelector('.faq-icon');
+        
+        question.addEventListener('click', function() {
+            // Toggle answer visibility
+            if (answer.style.display === "none" || answer.style.display === "") {
+                answer.style.display = "block";
+                icon.textContent = "−";
+            } else {
+                answer.style.display = "none";
+                icon.textContent = "+";
+            }
+        });
+    });
+</script>
+</body>
+</html>

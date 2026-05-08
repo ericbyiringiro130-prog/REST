@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIFT RESTAURANT MANAGEMENT SYSTEM</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body{
+        font-family: Arial, sans-serif;
+        background:#f5f5f5;
+    }
+
+    /* HEADER */
+    header{
+        background:#8B2635;
+        color:white;
+        padding:15px 40px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+    }
+
+    .logo{
+        font-size:28px;
+        font-weight:bold;
+    }
+
+    nav a{
+        color:white;
+        text-decoration:none;
+        margin:0 10px;
+        font-weight:bold;
+    }
+
+    nav a:hover{
+        color:#FFD700;
+    }
+
+    /* HERO SECTION */
+    .hero{
+        height:90vh;
+        background:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4') center/cover;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+        color:white;
+    }
+
+    .hero-content{
+        background:rgba(0,0,0,0.6);
+        padding:40px;
+        border-radius:15px;
+        width:80%;
+        max-width:700px;
+    }
+
+    .hero h1{
+        font-size:50px;
+        margin-bottom:10px;
+    }
+
+    .hero p{
+        font-size:20px;
+        margin-bottom:20px;
+    }
+
+    .btn{
+        background:#FFD700;
+        color:black;
+        padding:12px 25px;
+        text-decoration:none;
+        border-radius:30px;
+        font-weight:bold;
+        display:inline-block;
+    }
+
+    .btn:hover{
+        background:white;
+    }
+
+    /* ABOUT SECTION */
+    .about{
+        padding:60px 20px;
+        text-align:center;
+        background:white;
+    }
+
+    .about h2{
+        color:#8B2635;
+        margin-bottom:20px;
+    }
+
+    .about p{
+        max-width:800px;
+        margin:auto;
+        line-height:1.8;
+        color:#444;
+    }
+
+    /* SERVICES */
+    .services{
+        padding:60px 20px;
+        background:#f0f0f0;
+        text-align:center;
+    }
+
+    .services h2{
+        color:#8B2635;
+        margin-bottom:40px;
+    }
+
+    .service-boxes{
+        display:flex;
+        justify-content:center;
+        gap:20px;
+        flex-wrap:wrap;
+    }
+
+    .box{
+        background:white;
+        width:250px;
+        padding:25px;
+        border-radius:15px;
+        box-shadow:0 0 10px rgba(0,0,0,0.1);
+        transition:0.3s;
+        cursor:pointer;
+    }
+
+    .box:hover{
+        transform:translateY(-10px);
+    }
+
+    .box h3{
+        color:#8B2635;
+    }
+
+    /* FOOD GALLERY */
+    .gallery{
+        padding:60px 20px;
+        background:white;
+        text-align:center;
+    }
+
+    .gallery h2{
+        color:#8B2635;
+        margin-bottom:30px;
+    }
+
+    .gallery-images{
+        display:flex;
+        justify-content:center;
+        gap:15px;
+        flex-wrap:wrap;
+    }
+
+    .gallery-images img{
+        width:250px;
+        height:180px;
+        object-fit:cover;
+        border-radius:10px;
+        transition:0.3s;
+    }
+
+    .gallery-images img:hover{
+        transform:scale(1.05);
+    }
+
+    /* MENU PAGE WITH ORDER SYSTEM */
+    .menu-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .menu-container h1 {
+        color: #8B2635;
+        text-align: center;
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    .menu-subtitle {
+        text-align: center;
+        color: #555;
+        margin-bottom: 40px;
+    }
+
+    .menu-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+        justify-content: center;
+        margin-bottom: 50px;
+    }
+
+    .menu-card {
+        background: white;
+        width: 280px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+    .menu-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .menu-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .menu-card-content {
+        padding: 18px;
+        text-align: center;
+    }
+
+    .menu-card-content h3 {
+        color: #8B2635;
+        margin-bottom: 8px;
+    }
+
+    .price {
+        font-size: 22px;
+        font-weight: bold;
+        color: #2c7a4d;
+        margin: 10px 0;
+    }
+
+    .order-btn {
+        background: #8B2635;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .order-btn:hover {
+        background: #6b1c2a;
+    }
+
+    /* ORDER FORM SECTION */
+    .order-form-section {
+        background: #8B2635;
+        border-radius: 25px;
+        padding: 30px;
+        margin-top: 30px;
+        color: white;
+    }
+
+    .order-form-section h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #FFD700;
+    }
+
+    .order-form {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .form-row {
+        margin-bottom: 18px;
+    }
+
+    .form-row label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+    }
+
+    .form-row input, .form-row select, .form-row textarea {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        font-family: Arial;
+        font-size: 14px;
+    }
+
+    .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+        outline: 2px solid #FFD700;
+    }
+
+    .submit-order {
+        background: #FFD700;
+        color: #8B2635;
+        border: none;
+        width: 100%;
+        padding: 14px;
+        border-radius: 40px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .submit-order:hover {
+        background: white;
+    }
+
+    .order-alert {
+        margin-top: 20px;
+        padding: 12px;
+        border-radius: 10px;
+        display: none;
+        text-align: center;
+    }
+
+    .order-alert.success {
+        background: #d4edda;
+        color: #155724;
+        display: block;
+    }
+
+    .order-alert.error {
+        background: #f8d7da;
+        color: #721c24;
+        display: block;
+    }
+
+    .selected-items {
+        background: #6b1c2a;
+        padding: 15px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    /* CONTACT PAGE STYLES */
+    .contact-page {
+        padding: 40px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .contact-page h1 {
+        color: #8B2635;
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 42px;
+    }
+
+    .contact-subtitle {
+        text-align: center;
+        color: #555;
+        margin-bottom: 40px;
+    }
+
+    .contact-container {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .contact-info {
+        flex: 1;
+        min-width: 280px;
+        background: #8B2635;
+        padding: 25px;
+        border-radius: 20px;
+        color: white;
+    }
+
+    .contact-info h3 {
+        margin-bottom: 20px;
+        border-left: 4px solid #FFD700;
+        padding-left: 12px;
+    }
+
+    .info-row {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .info-icon {
+        font-size: 28px;
+    }
+
+    .info-row a {
+        color: white;
+        text-decoration: none;
+    }
+
+    .info-row a:hover {
+        color: #FFD700;
+    }
+
+    .restaurant-img {
+        width: 100%;
+        border-radius: 15px;
+        margin: 20px 0 10px;
+    }
+
+    .hours-box {
+        background: #e8f5e9;
+        padding: 18px;
+        border-radius: 15px;
+        margin: 20px 0;
+    }
+
+    .hours-box h4 {
+        color: #8B2635;
+        margin-bottom: 10px;
+    }
+
+    .hours-box p {
+        margin: 5px 0;
+        color: #333;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+
+    .social-links a {
+        background: white;
+        color: #8B2635;
+        padding: 6px 18px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .contact-form-box {
+        flex: 1;
+        min-width: 280px;
+        background: #8B2635;
+        padding: 25px;
+        border-radius: 20px;
+        color: white;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+    }
+
+    .required {
+        color: #FFD700;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        font-family: Arial;
+        font-size: 14px;
+    }
+
+    .submit-btn {
+        background: #FFD700;
+        color: #8B2635;
+        border: none;
+        width: 100%;
+        padding: 14px;
+        border-radius: 40px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .alert-msg {
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 8px;
+        display: none;
+        text-align: center;
+    }
+
+    .alert-msg.success {
+        background: #d4edda;
+        color: #155724;
+        display: block;
+    }
+
+    .alert-msg.error {
+        background: #f8d7da;
+        color: #721c24;
+        display: block;
+    }
+
+    .map-box {
+        margin-top: 40px;
+    }
+
+    .map-box iframe {
+        width: 100%;
+        height: 350px;
+        border: 0;
+        border-radius: 20px;
+    }
+
+    .faq-section {
+        margin-top: 40px;
+        background: #f0f0f0;
+        padding: 25px;
+        border-radius: 20px;
+    }
+
+    .faq-section h3 {
+        color: #8B2635;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .faq-item {
+        border-bottom: 1px solid #ddd;
+        padding: 12px 0;
+    }
+
+    .faq-question {
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        color: #333;
+    }
+
+    .faq-answer {
+        display: none;
+        padding-top: 10px;
+        color: #666;
+    }
+
+    .faq-icon {
+        font-size: 18px;
+    }
+
+    footer {
+        background:#8B2635;
+        color:white;
+        text-align:center;
+        padding:20px;
+        margin-top: 40px;
+    }
+
+    .page {
+        display: none;
+    }
+
+    .page.active {
+        display: block;
+    }
+
+    @media(max-width:700px){
+        .hero h1{
+            font-size:35px;
+        }
+        nav{
+            margin-top:10px;
+        }
+        nav a{
+            display:inline-block;
+            margin:5px 8px;
+        }
+        .menu-container h1, .contact-page h1 {
+            font-size: 32px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍽️ GIFT RESTAURANT</div>
+    <nav>
+        <a href="#" onclick="showPage('home'); return false;">🏠 Home</a>
+        <a href="#" onclick="showPage('menu'); return false;">📋 Menu</a>
+        <a href="#" onclick="showPage('services-page'); return false;">⚙️ Services</a>
+        <a href="#" onclick="showPage('gallery-page'); return false;">🖼️ Gallery</a>
+        <a href="#" onclick="showPage('contact'); return false;">📞 Contact</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<div id="home-page" class="page active">
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to GIFT RESTAURANT</h1>
+            <p>Enjoy Delicious Food and Amazing Dine-In Experience in Gicumbi / Byumba</p>
+            <a href="#" class="btn" onclick="showPage('menu'); return false;">View Menu & Order</a>
+        </div>
+    </section>
+    <section class="about">
+        <h2>About Us</h2>
+        <p>GIFT RESTAURANT MANAGEMENT SYSTEM is a modern restaurant located in Byumba, Gicumbi District. We provide delicious African and international dishes with high quality customer service, fast delivery, and a peaceful dine-in experience.</p>
+    </section>
+    <section class="services">
+        <h2>Our Services</h2>
+        <div class="service-boxes">
+            <div class="box"><h3>🍕 Delicious Meals</h3><p>Fresh and tasty food prepared by professional chefs.</p></div>
+            <div class="box"><h3>🚚 Fast Delivery</h3><p>Quick food delivery around Gicumbi and nearby areas.</p></div>
+            <div class="box"><h3>🎉 Events & Catering</h3><p>We organize weddings, parties, meetings and celebrations.</p></div>
+        </div>
+    </section>
+    <section class="gallery">
+        <h2>Our Popular Dishes</h2>
+        <div class="gallery-images">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Food">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="Food">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1" alt="Food">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" alt="Pizza">
+        </div>
+    </section>
+</div>
+
+<!-- MENU PAGE WITH ORDER SYSTEM -->
+<div id="menu-page" class="page">
+    <div class="menu-container">
+        <h1>📋 Our Menu</h1>
+        <p class="menu-subtitle">Choose your favorite dish and place your order below!</p>
+
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Grilled Chicken">
+                <div class="menu-card-content">
+                    <h3>🍗 Grilled Chicken</h3>
+                    <p>Juicy grilled chicken with special sauce</p>
+                    <div class="price">5,000 RWF</div>
+                    <button class="order-btn" onclick="addToOrder('Grilled Chicken', 5000)">Add to Order</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" alt="Vegetable Pizza">
+                <div class="menu-card-content">
+                    <h3>🍕 Vegetable Pizza</h3>
+                    <p>Fresh veggies and cheese on crispy crust</p>
+                    <div class="price">7,000 RWF</div>
+                    <button class="order-btn" onclick="addToOrder('Vegetable Pizza', 7000)">Add to Order</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1" alt="Tilapia Fish">
+                <div class="menu-card-content">
+                    <h3>🐟 Tilapia Fish</h3>
+                    <p>Fresh grilled tilapia with chips</p>
+                    <div class="price">8,000 RWF</div>
+                    <button class="order-btn" onclick="addToOrder('Tilapia Fish', 8000)">Add to Order</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd" alt="Beef Brochettes">
+                <div class="menu-card-content">
+                    <h3>🍲 Beef Brochettes</h3>
+                    <p>Tender beef skewers with ugali</p>
+                    <div class="price">4,500 RWF</div>
+                    <button class="order-btn" onclick="addToOrder('Beef Brochettes', 4500)">Add to Order</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="Fresh Salad">
+                <div class="menu-card-content">
+                    <h3>🥗 Fresh Salad</h3>
+                    <p>Healthy mix of fresh vegetables</p>
+                    <div class="price">3,000 RWF</div>
+                    <button class="order-btn" onclick="addToOrder('Fresh Salad', 3000)">Add to Order</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187" alt="Chocolate Dessert">
+                <div class="menu-card-content">
+                    <h3>🍰 Chocolate Cake</h3>
+                    <p>Delicious chocolate dessert</p>
+                    <div class="price">2,500 RWF</div>
+                    <button class="order-btn" onclick="addToOrder('Chocolate Cake', 2500)">Add to Order</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORDER FORM SECTION -->
+        <div class="order-form-section">
+            <h2>🛒 Place Your Order</h2>
+            <div class="selected-items" id="selectedItemsDisplay">
+                No items selected yet. Click "Add to Order" on any dish above.
+            </div>
+            
+            <form id="orderForm" class="order-form">
+                <div class="form-row">
+                    <label>Your Full Name *</label>
+                    <input type="text" id="customerName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-row">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="customerPhone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-row">
+                    <label>Delivery Address *</label>
+                    <input type="text" id="deliveryAddress" placeholder="Where should we deliver?" required>
+                </div>
+                <div class="form-row">
+                    <label>Special Instructions (optional)</label>
+                    <textarea id="instructions" rows="2" placeholder="Any special request?"></textarea>
+                </div>
+                <div class="form-row">
+                    <label>Payment Method</label>
+                    <select id="paymentMethod">
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                        <option value="Mobile Money">Mobile Money</option>
+                        <option value="Bank Card">Bank Card</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-order">✅ Confirm Order</button>
+            </form>
+            <div id="orderAlert" class="order-alert"></div>
+        </div>
+    </div>
+</div>
+
+<!-- SERVICES PAGE -->
+<div id="services-page" class="page">
+    <section class="about" style="padding:60px 20px;">
+        <h2>⚙️ Our Premium Services</h2>
+        <div class="service-boxes" style="margin-top:30px;">
+            <div class="box"><h3>🎂 Birthday Parties</h3><p>We host amazing birthday events</p></div>
+            <div class="box"><h3>💍 Weddings</h3><p>Full catering and venue setup</p></div>
+            <div class="box"><h3>🏢 Corporate Events</h3><p>Business meetings and lunches</p></div>
+            <div class="box"><h3>🚚 Home Delivery</h3><p>Fast delivery in Byumba town</p></div>
+        </div>
+    </section>
+</div>
+
+<!-- GALLERY PAGE -->
+<div id="gallery-page" class="page">
+    <section class="gallery" style="padding:60px 20px;">
+        <h2>🖼️ Food Gallery</h2>
+        <div class="gallery-images">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Food">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="Food">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1" alt="Food">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" alt="Pizza">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd" alt="Salad">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187" alt="Dessert">
+        </div>
+    </section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact-page" class="page">
+    <div class="contact-page">
+        <h1>📞 Contact Us</h1>
+        <p class="contact-subtitle">We are located in Byumba, Gicumbi. Reach out to us anytime!</p>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>📍 Our Location</h3>
+                <div class="info-row"><span class="info-icon">🏠</span><div>GICUMBI, BYUMBA CENTRAL<br>Northern Province, Rwanda</div></div>
+                <div class="info-row"><span class="info-icon">📞</span><div><a href="tel:+250787788511">+250 787 788 511</a><br><a href="tel:+250793594707">+250 793 594 707</a></div></div>
+                <div class="info-row"><span class="info-icon">✉️</span><div><a href="mailto:ericbyiringiro130@gmail.com">ericbyiringiro130@gmail.com</a></div></div>
+                <div class="hours-box"><h4>🕒 Opening Hours</h4><p><strong>Mon - Thu:</strong> 11:00 AM – 10:00 PM</p><p><strong>Fri - Sat:</strong> 11:00 AM – 11:30 PM</p><p><strong>Sunday:</strong> 12:00 PM – 9:00 PM</p></div>
+                <div class="social-links"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Twitter</a><a href="#">TikTok</a></div>
+            </div>
+            <div class="contact-form-box">
+                <h3>✉️ Send a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group"><label>Full Name <span class="required">*</span></label><input type="text" id="contactName" placeholder="Your name"></div>
+                    <div class="form-group"><label>Email <span class="required">*</span></label><input type="email" id="contactEmail" placeholder="your@email.com"></div>
+                    <div class="form-group"><label>Message <span class="required">*</span></label><textarea id="contactMsg" rows="4" placeholder="Your message..."></textarea></div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+                <div id="contactAlert" class="alert-msg"></div>
+            </div>
+        </div>
+        <div class="map-box"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15945.834252846855!2d30.0625376!3d-1.57663345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca0b6d6c9f541%3A0x3e8b9f3c2e1a7b5d!2sByumba%2C%20Gicumbi%2C%20Rwanda!5e0!3m2!1sen!2srw!4v1700000000000!5m2!1sen!2srw" allowfullscreen="" loading="lazy"></iframe></div>
+        <div class="faq-section"><h3>❔ FAQ</h3>
+            <div class="faq-item"><div class="faq-question">Do I need a reservation? <span class="faq-icon">+</span></div><div class="faq-answer">Walk-ins welcome, but reservations recommended for weekends.</div></div>
+            <div class="faq-item"><div class="faq-question">Do you have vegetarian options? <span class="faq-icon">+</span></div><div class="faq-answer">Yes! We offer vegetarian and vegan dishes.</div></div>
+        </div>
+    </div>
+</div>
+
+<footer><p>🍴 GIFT RESTAURANT MANAGEMENT SYSTEM © 2026 <br> Good Food • Good Mood • Byumba, Gicumbi</p></footer>
+
+<script>
+    let orderItems = [];
+    let totalPrice = 0;
+
+    function addToOrder(itemName, price) {
+        orderItems.push({ name: itemName, price: price });
+        totalPrice += price;
+        updateOrderDisplay();
+        showTemporaryMessage(itemName + " added to your order!");
+    }
+
+    function updateOrderDisplay() {
+        const displayDiv = document.getElementById('selectedItemsDisplay');
+        if (orderItems.length === 0) {
+            displayDiv.innerHTML = "No items selected yet. Click 'Add to Order' on any dish above.";
+            return;
+        }
+        let html = '<strong>🛒 Your Order:</strong><br>';
+        orderItems.forEach((item, index) => {
+            html += `${index+1}. ${item.name} - ${item.price.toLocaleString()} RWF<br>`;
+        });
+        html += `<hr><strong>Total: ${totalPrice.toLocaleString()} RWF</strong>`;
+        displayDiv.innerHTML = html;
+    }
+
+    function showTemporaryMessage(msg) {
+        const alertDiv = document.getElementById('orderAlert');
+        alertDiv.className = 'order-alert success';
+        alertDiv.innerHTML = '✅ ' + msg;
+        setTimeout(() => {
+            alertDiv.className = 'order-alert';
+            alertDiv.innerHTML = '';
+        }, 2000);
+    }
+
+    // Order Form Submission
+    const orderForm = document.getElementById('orderForm');
+    if (orderForm) {
+        orderForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const address = document.getElementById('deliveryAddress').value.trim();
+            
+            if (name === "" || phone === "" || address === "") {
+                const alertDiv = document.getElementById('orderAlert');
+                alertDiv.className = 'order-alert error';
+                alertDiv.innerHTML = '⚠️ Please fill all required fields (Name, Phone, Address).';
+                setTimeout(() => { alertDiv.className = 'order-alert'; }, 3000);
+                return;
+            }
+            
+            if (orderItems.length === 0) {
+                const alertDiv = document.getElementById('orderAlert');
+                alertDiv.className = 'order-alert error';
+                alertDiv.innerHTML = '⚠️ Please add at least one item to your order.';
+                setTimeout(() => { alertDiv.className = 'order-alert'; }, 3000);
+                return;
+            }
+            
+            const payment = document.getElementById('paymentMethod').value;
+            const instructions = document.getElementById('instructions').value;
+            
+            let itemsList = orderItems.map(i => i.name).join(', ');
+            
+            const alertDiv = document.getElementById('orderAlert');
+            alertDiv.className = 'order-alert success';
+            alertDiv.innerHTML = `✅ Order confirmed! Thank you ${name}.<br>📦 Items: ${itemsList}<br>💰 Total: ${totalPrice.toLocaleString()} RWF<br>🚚 Delivery to: ${address}<br>💳 Payment: ${payment}<br><br>We will call you within 30 minutes to confirm.`;
+            
+            // Reset order
+            orderItems = [];
+            totalPrice = 0;
+            updateOrderDisplay();
+            orderForm.reset();
+            
+            setTimeout(() => {
+                alertDiv.className = 'order-alert';
+                alertDiv.innerHTML = '';
+            }, 8000);
+        });
+    }
+    
+    // Contact Form
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const msg = document.getElementById('contactMsg').value.trim();
+            const alertDiv = document.getElementById('contactAlert');
+            if (name === "" || email === "" || msg === "") {
+                alertDiv.className = 'alert-msg error';
+                alertDiv.innerHTML = '⚠️ Please fill all fields.';
+                setTimeout(() => { alertDiv.className = 'alert-msg'; }, 3000);
+                return;
+            }
+            if (!email.includes("@")) {
+                alertDiv.className = 'alert-msg error';
+                alertDiv.innerHTML = '📧 Enter valid email.';
+                setTimeout(() => { alertDiv.className = 'alert-msg'; }, 3000);
+                return;
+            }
+            alertDiv.className = 'alert-msg success';
+            alertDiv.innerHTML = '✅ Message sent! We will reply soon.';
+            contactForm.reset();
+            setTimeout(() => { alertDiv.className = 'alert-msg'; }, 4000);
+        });
+    }
+    
+    function showPage(pageName) {
+        document.getElementById('home-page').classList.remove('active');
+        document.getElementById('menu-page').classList.remove('active');
+        document.getElementById('services-page').classList.remove('active');
+        document.getElementById('gallery-page').classList.remove('active');
+        document.getElementById('contact-page').classList.remove('active');
+        if (pageName === 'home') document.getElementById('home-page').classList.add('active');
+        else if (pageName === 'menu') document.getElementById('menu-page').classList.add('active');
+        else if (pageName === 'services-page') document.getElementById('services-page').classList.add('active');
+        else if (pageName === 'gallery-page') document.getElementById('gallery-page').classList.add('active');
+        else if (pageName === 'contact') document.getElementById('contact-page').classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        const icon = question.querySelector('.faq-icon');
+        question.addEventListener('click', () => {
+            if (answer.style.display === "none" || answer.style.display === "") {
+                answer.style.display = "block";
+                if (icon) icon.textContent = "−";
+            } else {
+                answer.style.display = "none";
+                if (icon) icon.textContent = "+";
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

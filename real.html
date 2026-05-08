@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>GIFT RESTAURANT | Admin Dashboard</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        background: #fefaf5;
+        scroll-behavior: smooth;
+    }
+
+    /* HEADER */
+    header {
+        background: #8B2635;
+        color: white;
+        padding: 18px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .logo {
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 12px;
+        font-weight: 600;
+        transition: 0.2s;
+        font-size: 1rem;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+    }
+
+    nav a:hover, nav a.active-nav {
+        color: #FFD700;
+        border-bottom-color: #FFD700;
+    }
+
+    /* HERO SECTION */
+    .hero {
+        height: 90vh;
+        background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4') center/cover fixed;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+    }
+
+    .hero-content {
+        background: rgba(0,0,0,0.65);
+        padding: 45px 35px;
+        border-radius: 30px;
+        width: 85%;
+        max-width: 750px;
+        backdrop-filter: blur(2px);
+        animation: fadeUp 0.9s ease;
+    }
+
+    .hero h1 { font-size: 52px; margin-bottom: 15px; }
+    .hero p { font-size: 20px; margin-bottom: 28px; }
+    .btn {
+        background: #FFD700; color: #8B2635; padding: 12px 32px;
+        text-decoration: none; border-radius: 40px; font-weight: bold;
+        display: inline-block; transition: 0.3s; border: none; cursor: pointer;
+    }
+    .btn:hover { background: white; transform: scale(1.03); }
+
+    .about, .services, .gallery { padding: 70px 24px; text-align: center; }
+    .about { background: white; }
+    .services { background: #fff6ed; }
+    .gallery { background: white; }
+    h2 { color: #8B2635; margin-bottom: 20px; font-size: 36px; position: relative; display: inline-block; }
+    h2:after { content: ''; display: block; width: 60px; height: 3px; background: #FFD700; margin: 8px auto 0; }
+    .about p { max-width: 850px; margin: auto; line-height: 1.7; color: #2d2d2d; font-size: 1.1rem; }
+    .service-boxes { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+    .box {
+        background: white; width: 270px; padding: 32px 20px; border-radius: 28px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.08); transition: 0.3s; cursor: pointer;
+    }
+    .box:hover { transform: translateY(-12px); box-shadow: 0 25px 35px rgba(139,38,53,0.2); }
+    .box h3 { color: #8B2635; margin-bottom: 12px; font-size: 1.7rem; }
+    .gallery-images { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .gallery-images img { width: 270px; height: 190px; object-fit: cover; border-radius: 24px; transition: 0.3s; box-shadow: 0 6px 14px rgba(0,0,0,0.1); }
+    .gallery-images img:hover { transform: scale(1.04); }
+
+    /* MENU & ORDER */
+    .menu-container { max-width: 1280px; margin: 0 auto; padding: 50px 24px; }
+    .menu-container h1 { color: #8B2635; text-align: center; font-size: 46px; }
+    .menu-grid { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; margin-bottom: 55px; }
+    .menu-card {
+        background: white; width: 290px; border-radius: 28px; overflow: hidden;
+        box-shadow: 0 12px 24px rgba(0,0,0,0.08); transition: 0.25s;
+    }
+    .menu-card:hover { transform: translateY(-8px); }
+    .menu-card img { width: 100%; height: 185px; object-fit: cover; }
+    .menu-card-content { padding: 20px 16px 22px; text-align: center; }
+    .price { font-size: 24px; font-weight: 800; color: #2c7a4d; margin: 12px 0; }
+    .order-btn { background: #8B2635; color: white; border: none; padding: 12px; border-radius: 50px; font-weight: bold; cursor: pointer; width: 100%; }
+    .order-btn:hover { background: #5f1825; }
+
+    .order-form-section { background: #8B2635; border-radius: 38px; padding: 38px 32px; margin-top: 30px; color: white; }
+    .selected-items { background: #691e2c; padding: 18px; border-radius: 28px; margin-bottom: 28px; }
+    .form-row input, .form-row select, .form-row textarea { width: 100%; padding: 12px 16px; border-radius: 60px; border: none; background: #fff2ea; margin-bottom: 12px; }
+    .submit-order { background: #FFD700; color: #8B2635; border: none; width: 100%; padding: 14px; border-radius: 60px; font-weight: bold; cursor: pointer; }
+
+    /* ADMIN DASHBOARD */
+    .admin-dashboard { max-width: 1400px; margin: 30px auto; padding: 20px 24px; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 3px solid #FFD700; margin-bottom: 30px; padding-bottom: 15px; }
+    .admin-stats { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 35px; }
+    .stat-card { background: white; border-radius: 28px; padding: 20px 28px; box-shadow: 0 8px 20px rgba(0,0,0,0.05); flex: 1; min-width: 170px; text-align: center; border-left: 6px solid #8B2635; }
+    .stat-number { font-size: 38px; font-weight: 800; color: #8B2635; }
+    .orders-table-container { overflow-x: auto; background: white; border-radius: 28px; padding: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid #f0dbcf; }
+    th { background: #8B2635; color: white; }
+    .status-select { padding: 6px 12px; border-radius: 40px; border: 1px solid #8B2635; background: white; font-weight: bold; cursor: pointer; }
+    .btn-delete { background: #c0392b; color: white; border: none; padding: 6px 14px; border-radius: 30px; cursor: pointer; }
+    .add-menu-form { background: #fff6ed; padding: 25px; border-radius: 28px; margin-top: 35px; }
+    .add-menu-form input { padding: 12px; border-radius: 60px; border: 1px solid #ddd; width: 100%; margin-bottom: 12px; }
+    .admin-btn { background: #8B2635; color: white; padding: 10px 24px; border-radius: 40px; border: none; cursor: pointer; }
+    .logout-btn { background: #555; margin-left: 15px; }
+    
+    /* PASSWORD MODAL */
+    .admin-lock { background: rgba(0,0,0,0.85); position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; z-index: 2000; backdrop-filter: blur(5px); }
+    .lock-card { background: white; padding: 40px 30px; border-radius: 48px; text-align: center; max-width: 400px; width: 90%; box-shadow: 0 25px 40px rgba(0,0,0,0.3); }
+    .lock-card h3 { color: #8B2635; margin-bottom: 20px; font-size: 28px; }
+    .lock-card input { width: 100%; padding: 14px; border-radius: 60px; border: 1px solid #ccc; margin: 15px 0; font-size: 16px; }
+    .lock-card button { background: #8B2635; color: white; padding: 12px 28px; border-radius: 60px; border: none; font-weight: bold; cursor: pointer; }
+    .error-msg { color: #c0392b; margin-top: 10px; font-size: 14px; }
+
+    .contact-page { padding: 45px 24px; max-width: 1280px; margin: 0 auto; }
+    .contact-container { display: flex; gap: 35px; flex-wrap: wrap; }
+    .contact-info, .contact-form-box { flex: 1; background: #8B2635; padding: 30px; border-radius: 32px; color: white; }
+    .map-box iframe { width: 100%; height: 350px; border-radius: 32px; margin-top: 30px; }
+    .faq-section { margin-top: 45px; background: #f9efea; padding: 30px; border-radius: 32px; }
+    .faq-question { font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; }
+    .faq-answer { display: none; padding-top: 12px; }
+    footer { background: #8B2635; color: white; text-align: center; padding: 28px; margin-top: 50px; }
+    .page { display: none; animation: fadePage 0.3s ease; }
+    .page.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px);} to { opacity: 1; transform: translateY(0);} }
+    @keyframes fadePage { from { opacity: 0; } to { opacity: 1; } }
+    @media (max-width:700px) { .hero h1 { font-size: 34px; } .menu-container h1 { font-size: 32px; } }
+    .image-upload-info { font-size: 12px; margin-top: 5px; color: #555; }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo"> 🍽️ GIFT RESTAURANT</div>
+    <nav>
+        <a onclick="showPage('home')"> Home</a>
+        <a onclick="showPage('menu')"> Menu & Order</a>
+        <a onclick="showPage('services-page')"> Services</a>
+        <a onclick="showPage('gallery-page')"> Gallery</a>
+        <a onclick="showPage('contact')"> Contact</a>
+        <a onclick="requestAdminAccess()" style="background:#FFD700; color:#8B2635; padding:5px 14px; border-radius:30px;">🔐 Admin</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<div id="home-page" class="page active">
+    <section class="hero"><div class="hero-content"><h1>Welcome to GIFT RESTAURANT</h1><p>Authentic Flavors • Premium Service • Dine in Byumba</p><a class="btn" onclick="showPage('menu')"> Explore Menu & Order</a></div></section>
+    <section class="about"><h2>About Us</h2><p>GIFT RESTAURANT MANAGEMENT SYSTEM is the heart of Byumba, delivering exceptional African & international cuisine, warm hospitality, and a modern ordering experience. Our chefs craft each dish with passion.</p></section>
+    <section class="services"><h2>Our Signature Services</h2><div class="service-boxes"><div class="box"><h3>🥘 Gourmet Meals</h3><p>Exquisite dishes, grilled perfection.</p></div><div class="box"><h3>🚀 Lightning Delivery</h3><p>Hot & fresh delivered to your door.</p></div><div class="box"><h3>🎉 Events & Catering</h3><p>Weddings, birthdays, corporate.</p></div></div></section>
+    <section class="gallery"><h2>Signature Dishes</h2><div class="gallery-images" id="homeGalleryImages"></div></section>
+</div>
+
+<!-- MENU & ORDER PAGE -->
+<div id="menu-page" class="page">
+    <div class="menu-container">
+        <h1> Our Gourmet Menu</h1>
+        <p class="menu-subtitle" style="text-align:center; margin-bottom:20px;">🍲 Tap "Add to Order" & build your meal</p>
+        <div class="menu-grid" id="dynamicMenuGrid"></div>
+        <div class="order-form-section">
+            <h2> Complete Your Order</h2>
+            <div class="selected-items" id="selectedItemsDisplay">✨ No items selected. Click 'Add to Order' on any dish.</div>
+            <form id="orderForm">
+                <div class="form-row"><input type="text" id="customerName" placeholder="Full Name *" required></div>
+                <div class="form-row"><input type="tel" id="customerPhone" placeholder="Phone Number *" required></div>
+                <div class="form-row"><input type="text" id="deliveryAddress" placeholder="Delivery Address *" required></div>
+                <div class="form-row"><textarea id="instructions" rows="2" placeholder="Special Instructions (optional)"></textarea></div>
+                <div class="form-row"><select id="paymentMethod"><option>Cash on Delivery</option><option>Mobile Money</option><option>Bank Card</option></select></div>
+                <button type="submit" class="submit-order">✅ Confirm Order</button>
+            </form>
+            <div id="orderAlert" style="display:none; background:#d4edda; color:#155724; margin-top:15px; padding:12px; border-radius:40px;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- SERVICES + GALLERY + CONTACT -->
+<div id="services-page" class="page"><section class="services" style="background:#ffffff;"><h2> Premium Services</h2><div class="service-boxes"><div class="box"><h3>🎂 Birthday</h3><p>Free dessert for celebrants</p></div><div class="box"><h3>💍 Weddings</h3><p>Custom catering & hall</p></div><div class="box"><h3>🏢 Corporate</h3><p>Buffet & meeting packages</p></div><div class="box"><h3>🛵 Express Delivery</h3><p>30-min delivery in Byumba</p></div></div></section></div>
+
+<div id="gallery-page" class="page">
+    <section class="gallery"><h2>Food Gallery</h2><div class="gallery-images" id="fullGalleryImages"></div>
+    <p style="margin-top:20px;">⭐ To change images: go to Admin > Add Menu Items (they appear in menu & gallery) OR ask manager to update.</p>
+    </section>
+</div>
+
+<div id="contact-page" class="page"><div class="contact-page"><h1>📞 Contact Us</h1><div class="contact-container"><div class="contact-info"><h3>📍 Location</h3><p>GICUMBI, BYUMBA CENTRAL<br>📞 +250 787 788 511<br>✉️ gift@restaurant.rw</p><div class="hours-box"><h4>⏰ Open Hours</h4><p>Mon-Thu: 11am-10pm<br>Fri-Sun: 10am-11pm</p></div></div><div class="contact-form-box"><h3>Send Message</h3><form id="contactForm"><input type="text" id="contactName" placeholder="Your Name"><input type="email" id="contactEmail" placeholder="Email"><textarea id="contactMsg" rows="3" placeholder="Message"></textarea><button type="submit" class="submit-btn" style="background:#FFD700; color:#8B2635; border:none; padding:10px; border-radius:40px;">Send Message</button></form><div id="contactAlert"></div></div></div><div class="map-box"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15945.834252846855!2d30.0625376!3d-1.57663345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca0b6d6c9f541%3A0x3e8b9f3c2e1a7b5d!2sByumba%2C%20Gicumbi%2C%20Rwanda!5e0!3m2!1sen!2srw!4v1700000000000!5m2!1sen!2srw" allowfullscreen></iframe></div><div class="faq-section"><h3>❔ Frequently Asked</h3><div class="faq-item"><div class="faq-question">Do I need a reservation? <span>+</span></div><div class="faq-answer">Walk-ins welcome, but recommended for weekends/holidays.</div></div><div class="faq-item"><div class="faq-question">Do you offer delivery? <span>+</span></div><div class="faq-answer">Yes! Minimum order 3000 RWF, free delivery within Byumba.</div></div></div></div></div>
+
+<!-- ADMIN DASHBOARD (PROTECTED ZONE) -->
+<div id="admin-page" class="page">
+    <div class="admin-dashboard" id="adminDashboardContent">
+        <div style="text-align:center; padding:60px 20px;">🔒 Secure admin panel - authentication required</div>
+    </div>
+</div>
+
+<footer><p> GIFT RESTAURANT MANAGEMENT SYSTEM © 2026 | Secure Admin | Password: admin147</p></footer>
+
+<script>
+    // ==================== SECURITY & GLOBAL DATA ====================
+    const ADMIN_PASSWORD = "admin147";
+    let isAdminAuthenticated = false;
+
+    // ---------- MENU ITEMS (with YOUR OWN IMAGES possible via admin) ----------
+    let menuItems = [
+        { id: 1, name: "Grilled Chicken Supreme", price: 5500, img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836" },
+        { id: 2, name: "Vegetable Margherita Pizza", price: 7200, img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" },
+        { id: 3, name: "Grilled Tilapia Fish", price: 8500, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1" },
+        { id: 4, name: "Beef Brochettes (Skewers)", price: 4800, img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd" },
+        { id: 5, name: "Garden Fresh Salad", price: 3200, img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c" },
+        { id: 6, name: "Double Chocolate Cake", price: 2800, img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187" }
+    ];
+    let nextMenuItemId = 7;
+    let orders = JSON.parse(localStorage.getItem('gift_orders')) || [];
+
+    function saveOrders() { localStorage.setItem('gift_orders', JSON.stringify(orders)); }
+    
+    // Seed demo orders if empty
+    if(orders.length === 0) {
+        orders.push({ id: Date.now()+1, customer: "Alice Uwase", phone: "0788123456", address: "Byumba center", itemsList: "Grilled Chicken Supreme, Salad", total: 8700, status: "Pending", timestamp: new Date().toLocaleString() });
+        orders.push({ id: Date.now()+2, customer: "Jean Paul", phone: "0788991122", address: "Gicumbi near market", itemsList: "Grilled Tilapia Fish, Chocolate Cake", total: 11300, status: "Preparing", timestamp: new Date().toLocaleString() });
+        orders.push({ id: Date.now()+3, customer: "Grace Mukamana", phone: "0788334455", address: "Byumba stadium road", itemsList: "Vegetable Margherita Pizza", total: 7200, status: "Delivered", timestamp: new Date().toLocaleString() });
+        saveOrders();
+    }
+
+    // Helper: render gallery everywhere (home & gallery page)
+    function updateAllGalleries() {
+        const homeGallery = document.getElementById('homeGalleryImages');
+        const fullGallery = document.getElementById('fullGalleryImages');
+        if(homeGallery) {
+            homeGallery.innerHTML = '';
+            menuItems.slice(0,4).forEach(item => {
+                const img = document.createElement('img');
+                img.src = item.img;
+                img.alt = item.name;
+                img.onerror = () => { img.src = "https://images.unsplash.com/photo-1504674900247-0877df9cc836"; };
+                homeGallery.appendChild(img);
+            });
+        }
+        if(fullGallery) {
+            fullGallery.innerHTML = '';
+            menuItems.forEach(item => {
+                const img = document.createElement('img');
+                img.src = item.img;
+                img.alt = item.name;
+                img.style.cursor = "pointer";
+                img.title = item.name;
+                img.onerror = () => { img.src = "https://images.unsplash.com/photo-1504674900247-0877df9cc836"; };
+                fullGallery.appendChild(img);
+            });
+        }
+    }
+
+    // Render dynamic menu grid
+    function renderMenuGrid() {
+        const grid = document.getElementById('dynamicMenuGrid');
+        if(!grid) return;
+        grid.innerHTML = '';
+        menuItems.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'menu-card';
+            card.innerHTML = `
+                <img src="${item.img}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836'">
+                <div class="menu-card-content">
+                    <h3> ${escapeHtml(item.name)}</h3>
+                    <p>Delicious taste</p>
+                    <div class="price">${item.price.toLocaleString()} RWF</div>
+                    <button class="order-btn" onclick="addToOrder('${escapeHtml(item.name).replace(/'/g, "\\'")}', ${item.price})">➕ Add to Order</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+        updateAllGalleries(); 
+    }
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    // ---------- ORDER SYSTEM (Customer) ----------
+    let currentOrderItems = [];
+    let currentTotal = 0;
+    window.addToOrder = function(itemName, price) {
+        currentOrderItems.push({ name: itemName, price: price });
+        currentTotal += price;
+        updateOrderDisplay();
+        showCustomerAlert(`✅ ${itemName} added (${price.toLocaleString()} RWF)`);
+    };
+    function updateOrderDisplay() {
+        const displayDiv = document.getElementById('selectedItemsDisplay');
+        if(!displayDiv) return;
+        if(currentOrderItems.length === 0) { displayDiv.innerHTML = "✨ No items selected. Click 'Add to Order' on any dish."; return; }
+        let html = '<strong>🍽️ Your current order:</strong><br>';
+        currentOrderItems.forEach((item, idx) => { html += `${idx+1}. ${item.name} - ${item.price.toLocaleString()} RWF<br>`; });
+        html += `<hr><strong>💰 Total: ${currentTotal.toLocaleString()} RWF</strong>`;
+        displayDiv.innerHTML = html;
+    }
+    function showCustomerAlert(msg) {
+        const alertDiv = document.getElementById('orderAlert');
+        if(alertDiv) { alertDiv.style.display = 'block'; alertDiv.innerHTML = msg; setTimeout(() => { alertDiv.style.display = 'none'; }, 2500); }
+    }
+
+    // Submit order
+    const orderForm = document.getElementById('orderForm');
+    if(orderForm) {
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const address = document.getElementById('deliveryAddress').value.trim();
+            if(!name || !phone || !address) { showCustomerAlert("⚠️ Please fill all required fields (name, phone, address)"); return; }
+            if(currentOrderItems.length === 0) { showCustomerAlert("⚠️ Add at least one dish to your order"); return; }
+            const itemsBrief = currentOrderItems.map(i => i.name).join(', ');
+            const newOrder = { id: Date.now(), customer: name, phone: phone, address: address, itemsList: itemsBrief, total: currentTotal, status: "Pending", timestamp: new Date().toLocaleString() };
+            orders.unshift(newOrder);
+            saveOrders();
+            currentOrderItems = []; currentTotal = 0;
+            updateOrderDisplay();
+            orderForm.reset();
+            showCustomerAlert(`🎉 ORDER PLACED! Thank you ${name}. Total: ${newOrder.total.toLocaleString()} RWF. We'll deliver soon.`);
+            if(isAdminAuthenticated) { renderAdminOrdersTable(); updateStatsDisplay(); }
+        });
+    }
+
+    // Contact form
+    const contactForm = document.getElementById('contactForm');
+    if(contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contactName')?.value;
+            const email = document.getElementById('contactEmail')?.value;
+            const msg = document.getElementById('contactMsg')?.value;
+            const alertDiv = document.getElementById('contactAlert');
+            if(name && email && msg) { alertDiv.innerHTML = "📨 Message sent! We'll reply soon."; contactForm.reset(); setTimeout(()=> alertDiv.innerHTML="", 3000); }
+            else alertDiv.innerHTML = "⚠️ Please fill all fields";
+        });
+    }
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-question').forEach(q => {
+        q.addEventListener('click', () => { const ans = q.parentElement?.querySelector('.faq-answer'); if(ans) ans.style.display = ans.style.display === 'block' ? 'none' : 'block'; });
+    });
+
+    // ==================== ADMIN DASHBOARD ====================
+    function renderAdminOrdersTable() {
+        const tbody = document.getElementById('ordersTableBody');
+        if(!tbody) return;
+        tbody.innerHTML = '';
+        [...orders].reverse().forEach(order => {
+            const row = tbody.insertRow();
+            row.insertCell(0).innerText = order.id;
+            row.insertCell(1).innerText = order.customer;
+            row.insertCell(2).innerText = order.phone;
+            row.insertCell(3).innerText = order.address.substring(0, 28);
+            row.insertCell(4).innerText = order.itemsList.length > 35 ? order.itemsList.substring(0,32)+'..' : order.itemsList;
+            row.insertCell(5).innerText = order.total.toLocaleString();
+            const statusCell = row.insertCell(6);
+            const select = document.createElement('select');
+            select.className = 'status-select';
+            ['Pending', 'Preparing', 'Delivered'].forEach(opt => {
+                const option = document.createElement('option');
+                option.value = opt; option.innerText = opt;
+                if(order.status === opt) option.selected = true;
+                select.appendChild(option);
+            });
+            select.addEventListener('change', (e) => { order.status = e.target.value; saveOrders(); renderAdminOrdersTable(); updateStatsDisplay(); });
+            statusCell.appendChild(select);
+            const actionCell = row.insertCell(7);
+            const delBtn = document.createElement('button'); delBtn.innerText = '🗑️ Delete'; delBtn.className = 'btn-delete';
+            delBtn.onclick = () => { if(confirm('Delete order permanently?')) { orders = orders.filter(o => o.id !== order.id); saveOrders(); renderAdminOrdersTable(); updateStatsDisplay(); } };
+            actionCell.appendChild(delBtn);
+        });
+        updateStatsDisplay();
+    }
+
+    function updateStatsDisplay() {
+        if(!isAdminAuthenticated) return;
+        const totalEl = document.getElementById('totalOrdersCount');
+        if(totalEl) totalEl.innerText = orders.length;
+        const pending = orders.filter(o => o.status === "Pending").length;
+        const preparing = orders.filter(o => o.status === "Preparing").length;
+        const delivered = orders.filter(o => o.status === "Delivered").length;
+        if(document.getElementById('pendingCount')) document.getElementById('pendingCount').innerText = pending;
+        if(document.getElementById('preparingCount')) document.getElementById('preparingCount').innerText = preparing;
+        if(document.getElementById('deliveredCount')) document.getElementById('deliveredCount').innerText = delivered;
+    }
+
+    function addMenuItemHandler() {
+        const name = document.getElementById('newItemName')?.value.trim();
+        const price = parseInt(document.getElementById('newItemPrice')?.value);
+        let imgUrl = document.getElementById('newItemImg')?.value.trim();
+        if(!name || isNaN(price) || price<=0) { alert("❌ Please enter a valid dish name and price (positive number)."); return; }
+        if(!imgUrl) imgUrl = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c";
+        const newItem = { id: nextMenuItemId++, name: name, price: price, img: imgUrl };
+        menuItems.push(newItem);
+        renderMenuGrid();
+        // clear fields
+        document.getElementById('newItemName').value = '';
+        document.getElementById('newItemPrice').value = '';
+        document.getElementById('newItemImg').value = '';
+        alert(`✅ "${name}" added to menu! Customers can now order it.`);
+        if(isAdminAuthenticated) { /* refresh if needed */ }
+    }
+
+    function renderAdminPanel() {
+        const container = document.getElementById('adminDashboardContent');
+        if(!container) return;
+        if(!isAdminAuthenticated) {
+            container.innerHTML = `<div style="text-align:center; padding:80px; background:#f8d7da; border-radius:40px;"><h3>⛔ Access Denied</h3><p>Admin area protected. Click "Admin" and enter correct password.</p><button class="btn" onclick="requestAdminAccess()">🔑 Retry Login</button></div>`;
+            return;
+        }
+        container.innerHTML = `
+            <div class="admin-header">
+                <h2 style="margin:0; color:#8B2635;">👑 Admin Dashboard - Order Management</h2>
+                <div><button class="admin-btn" id="resetDemoOrdersBtn" style="background:#FFD700; color:#8B2635;">➕ Add Demo Order</button>
+                <button class="admin-btn logout-btn" id="adminLogoutBtn">🚪 Logout</button></div>
+            </div>
+            <div class="admin-stats">
+                <div class="stat-card"><div class="stat-number" id="totalOrdersCount">0</div><div>Total Orders</div></div>
+                <div class="stat-card"><div class="stat-number" id="pendingCount">0</div><div>Pending</div></div>
+                <div class="stat-card"><div class="stat-number" id="preparingCount">0</div><div>Preparing</div></div>
+                <div class="stat-card"><div class="stat-number" id="deliveredCount">0</div><div>Delivered</div></div>
+            </div>
+            <div class="orders-table-container"><table id="ordersTable"><thead><tr><th>ID</th><th>Customer</th><th>Phone</th><th>Address</th><th>Items</th><th>Total (RWF)</th><th>Status</th><th>Actions</th></tr></thead><tbody id="ordersTableBody"></tbody></table></div>
+            <div class="add-menu-form">
+                <h3 style="color:#8B2635;">🍕➕ Add New Menu Item (with YOUR image)</h3>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <input type="text" id="newItemName" placeholder="Dish name e.g., BBQ Ribs" style="flex:2;">
+                    <input type="number" id="newItemPrice" placeholder="Price RWF" style="flex:1;">
+                    <input type="text" id="newItemImg" placeholder="Image URL (paste your own image link)" style="flex:2;">
+                    <button id="addMenuItemBtn" class="admin-btn" style="background:#8B2635; color:white;">📸 Add Dish</button>
+                </div>
+                <p class="image-upload-info">💡 TIP: To use your own photos, upload them online (e.g., Imgur, postimages) and copy the direct image URL here. The image will appear in menu & gallery instantly!</p>
+            </div>
+        `;
+        document.getElementById('resetDemoOrdersBtn')?.addEventListener('click', () => {
+            const demoOrder = { id: Date.now(), customer: "Demo Tester", phone: "0788000999", address: "Byumba Main Rd", itemsList: "Sample Combo", total: 6500, status: "Pending", timestamp: new Date().toLocaleString() };
+            orders.push(demoOrder); saveOrders(); renderAdminOrdersTable(); updateStatsDisplay(); alert("Demo order added");
+        });
+        document.getElementById('adminLogoutBtn')?.addEventListener('click', () => { isAdminAuthenticated = false; renderAdminPanel(); showPage('home'); alert("Logged out from admin area."); });
+        document.getElementById('addMenuItemBtn')?.addEventListener('click', addMenuItemHandler);
+        renderAdminOrdersTable();
+        updateStatsDisplay();
+    }
+
+    // Password modal
+    function createPasswordModal(onSuccess) {
+        const modalDiv = document.createElement('div');
+        modalDiv.className = 'admin-lock';
+        modalDiv.id = 'adminPasswordModal';
+        modalDiv.innerHTML = `<div class="lock-card"><h3>🔐 Admin Access Required</h3><p>Enter administrator password</p><input type="password" id="adminPasswordInput" placeholder="Password" autocomplete="off"><div><button id="submitAdminPassword">Unlock Dashboard</button></div><div id="adminErrorMsg" class="error-msg"></div><button id="closeModalBtn" style="background:transparent; color:#888; margin-top:12px;">Cancel</button></div>`;
+        document.body.appendChild(modalDiv);
+        const input = document.getElementById('adminPasswordInput');
+        const submitBtn = document.getElementById('submitAdminPassword');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const errorSpan = document.getElementById('adminErrorMsg');
+        const check = () => {
+            if(input.value === ADMIN_PASSWORD) {
+                isAdminAuthenticated = true;
+                modalDiv.remove();
+                if(onSuccess) onSuccess();
+                renderAdminPanel();
+            } else { errorSpan.innerText = '❌ Incorrect password. Access denied.'; input.value = ''; input.focus(); }
+        };
+        submitBtn.onclick = check;
+        input.onkeypress = (e) => { if(e.key === 'Enter') check(); };
+        closeBtn.onclick = () => { modalDiv.remove(); };
+    }
+    
+    window.requestAdminAccess = function() {
+        if(isAdminAuthenticated) { showPage('admin'); renderAdminPanel(); }
+        else { createPasswordModal(() => { showPage('admin'); renderAdminPanel(); }); }
+    };
+    
+    function showPage(pageName) {
+        const pages = ['home-page', 'menu-page', 'services-page', 'gallery-page', 'contact-page', 'admin-page'];
+        pages.forEach(pid => { document.getElementById(pid).classList.remove('active'); });
+        if(pageName === 'home') document.getElementById('home-page').classList.add('active');
+        else if(pageName === 'menu') { document.getElementById('menu-page').classList.add('active'); renderMenuGrid(); }
+        else if(pageName === 'services-page') document.getElementById('services-page').classList.add('active');
+        else if(pageName === 'gallery-page') { document.getElementById('gallery-page').classList.add('active'); updateAllGalleries(); }
+        else if(pageName === 'contact') document.getElementById('contact-page').classList.add('active');
+        else if(pageName === 'admin') { 
+            if(isAdminAuthenticated) { document.getElementById('admin-page').classList.add('active'); renderAdminPanel(); } 
+            else { requestAdminAccess(); return; }
+        }
+        window.scrollTo(0,0);
+    }
+    
+    // initial render
+    renderMenuGrid();
+    updateAllGalleries();
+    window.showPage = showPage;
+</script>
+</body>
+</html>
